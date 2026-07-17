@@ -1,0 +1,4 @@
+customer_id,segment,state,city,risk_score,drift_score,weeks_since_last_order,n_orders_r4,net_spend_r4,tenure_weeks
+CUST001279,Value,Bihar,Patna,0.999566,27.0,148.0,0.0,0.0,151.0
+CUST008819,Mainstream,Assam,Guwahati,0.9995523,27.0,117.0,0.0,0.0,139.0
+CUST004074,Value,Rajasthan,Udaipur,0.9994916,32.9,100.0,0.0,0.0,106.0
