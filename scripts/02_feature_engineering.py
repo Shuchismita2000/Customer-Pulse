@@ -49,7 +49,7 @@ from pathlib import Path
 DATA = Path("./data/processed")
 
 # Load assembled customer-week panel
-panel = pd.read_csv(DATA / "customer_week_panel.csv")
+panel = pd.read_parquet(DATA / "customer_week_panel.parquet")
 
 # Ensure records are ordered chronologically for rolling calculations
 panel = panel.sort_values(
