@@ -17,8 +17,8 @@ from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_
 import xgboost as xgb
 import shap
 
-DATA = Path("../data/processed")
-EXPORTS = Path("../data/exports")
+DATA = Path("./data/processed")
+EXPORTS = Path("./data/exports")
 EXPORTS.mkdir(parents=True, exist_ok=True)
 
 FEATURES = [
@@ -372,9 +372,25 @@ score_cols = [
     "tenure_weeks",
 ]
 
-latest_active[score_cols].to_csv(
-    EXPORTS / "latest_scores.csv",
-    index=False
+# Keep only required columns
+latest_scores = latest_active[score_cols]
+
+# Save the complete dataset in Parquet format
+latest_scores.to_parquet(
+    EXPORTS / "latest_scores.parquet",
+    index=False,
 )
+
+# Save a small sample (top 3 highest-risk customers) as CSV
+latest_scores.sort_values(
+    "risk_score",
+    ascending=False,
+).head(3).to_csv(
+    EXPORTS / "latest_scores_sample.csv",
+    index=False,
+)
+
+print(f"Saved {len(latest_scores):,} customer scores (Parquet)")
+print("Saved sample of top 3 highest-risk customers (CSV)")
 
 print("\nModeling complete.")

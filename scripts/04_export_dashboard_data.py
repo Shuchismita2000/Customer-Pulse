@@ -12,7 +12,7 @@ from pathlib import Path
 import kagglehub
 from kagglehub import KaggleDatasetAdapter
 
-DATA = Path("../data/processed")
+
 EXPORTS = Path("../data/exports")
 DASH = Path("../data/dashboard/data")
 DASH.mkdir(parents=True, exist_ok=True)
@@ -22,9 +22,9 @@ cols = ["customer_id", "week_seq", "week_start", "yw", "status", "segment", "sta
         "avg_session_duration", "n_tickets", "avg_csat", "n_touches", "response_rate",
         "drift_score", "cpi_index", "trend_index", "holiday_share", "avg_temp_c",
         "weeks_since_last_order", "online_share"]
-panel = pd.read_parquet(DATA / "customer_week_features.parquet", columns=cols)
-week_cal = pd.read_parquet(DATA / "week_calendar.parquet")
-customer = pd.read_parquet(DATA / "customer_dim.parquet")
+panel = pd.read_parquet("data/processed/customer_week_features.parquet", columns=cols)
+week_cal = pd.read_parquet("data/processed/week_calendar.parquet")
+customer = pd.read_parquet("data/processed/customer_dim.parquet")
 
 # ---------------------------------------------------------------------------
 # 1. Landing page hero stats
@@ -181,15 +181,31 @@ state_snap.to_json(DASH / "state_snapshot.json", orient="records")
 print("Building category mix...")
 
 # Load transactional datasets required for category analysis.
-order = pd.read_csv(RAW / "ORDER.csv")
+order = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "ORDER.csv"
+)
 order["order_date"] = pd.to_datetime(
     order["order_date"],
     format="%d-%m-%Y"
 )
 
-oi = pd.read_csv(RAW / "ORDER_ITEM.csv")
-product = pd.read_csv(RAW / "PRODUCT.csv")
-category = pd.read_csv(RAW / "CATEGORY.csv")
+oi = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "ORDER_ITEM.csv"
+)
+product = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "PRODUCT.csv"
+)
+category = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "CATEGORY.csv"
+)
 
 # Enrich order items with order dates and product categories.
 oi = oi.merge(
@@ -209,7 +225,11 @@ oi = oi.merge(category, on="category_id", how="left")
 # Estimate net revenue using historical median prices.
 oi["item_discount"] = oi["item_discount"].fillna(0)
 
-price_change = pd.read_csv(RAW / "PRICE_CHANGE.csv")
+price_change = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "PRICE_CHANGE.csv"
+)
 
 median_price = (
     price_change
@@ -256,7 +276,11 @@ print("Building channel mix...")
 
 # Merge channel information with orders and calculate
 # weekly order distribution by sales channel.
-channel = pd.read_csv(RAW / "CHANNEL.csv")
+channel = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "CHANNEL.csv"
+)
 
 order = order.merge(
     channel,
@@ -285,11 +309,11 @@ chan_time.to_json(DASH / "channel_mix.json", orient="records")
 print("Building support & campaign summaries...")
 
 # Summarize customer support performance.
-support = pd.read_csv(
-    RAW / "SUPPORT_TICKET.csv",
-    parse_dates=["created_date"],
+support = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "SUPPORT_TICKET.csv"
 )
-
 support_summary = (
     support.groupby("issue_type")
     .agg(
@@ -307,7 +331,11 @@ support_summary.to_json(
 )
 
 # Summarize campaign outcomes across marketing channels.
-campaign = pd.read_csv(RAW / "CAMPAIGN_TOUCH.csv")
+campaign = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "CAMPAIGN_TOUCH.csv"
+)
 
 camp_summary = (
     campaign.groupby(["channel", "outcome"])

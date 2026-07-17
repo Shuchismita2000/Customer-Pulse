@@ -9,7 +9,7 @@ from pathlib import Path
 import kagglehub
 from kagglehub import KaggleDatasetAdapter
 
-OUT = Path("../data/processed")
+OUT = Path("./data/processed")
 OUT.mkdir(parents=True, exist_ok=True)
 
 print("Loading raw tables...")
