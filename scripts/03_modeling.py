@@ -17,8 +17,8 @@ from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_
 import xgboost as xgb
 import shap
 
-DATA = Path("./data/processed")
-EXPORTS = Path("./data/exports")
+DATA = Path("../data/processed")
+EXPORTS = Path("../data/exports")
 EXPORTS.mkdir(parents=True, exist_ok=True)
 
 FEATURES = [
