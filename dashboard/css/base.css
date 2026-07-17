@@ -1,0 +1,187 @@
+/* =========================================================================
+   Customer Pulse — Design System
+   Concept: a clinical vitals-monitor reframed for customer behavior. Early
+   drift is a heartbeat irregularity, not a lagging churn report. Palette
+   stays desaturated/clinical (no cream+terracotta, no near-black+neon) so
+   the monitor motif reads as considered rather than decorative.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg:        #EEF1EC;
+  --bg-warm:   #E8ECE4;
+  --panel:     #FBFCFA;
+  --panel-2:   #F3F5F1;
+  --ink:       #16241F;
+  --ink-soft:  #45564E;
+  --muted:     #7B8B82;
+  --line:      #D3DBD2;
+  --line-2:    #C2CCC0;
+
+  --pulse:       #2F6F5E;   /* healthy signal */
+  --pulse-soft:  #DCE9E3;
+  --amber:       #B8842E;   /* watch */
+  --amber-soft:  #F1E4CC;
+  --alert:       #A8412E;   /* at-risk */
+  --alert-soft:  #F2DCD5;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius: 3px;
+  --shadow: 0 1px 2px rgba(22,36,31,0.06), 0 8px 24px -12px rgba(22,36,31,0.12);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--pulse); color: #fff; }
+
+a { color: inherit; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pulse);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--pulse);
+  box-shadow: 0 0 0 3px var(--pulse-soft);
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+
+.mono { font-family: var(--font-mono); }
+
+/* ---------------------------------------------------------------- nav --- */
+.topnav {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 40px;
+  background: rgba(238,241,236,0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topnav .brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-weight: 600; font-size: 19px;
+  text-decoration: none; color: var(--ink);
+}
+.brand-mark { width: 22px; height: 14px; display: block; }
+.topnav nav { display: flex; gap: 28px; align-items: center; }
+.topnav nav a {
+  text-decoration: none; color: var(--ink-soft); font-size: 14px; font-weight: 500;
+  padding: 6px 2px; border-bottom: 2px solid transparent; transition: all .15s ease;
+}
+.topnav nav a:hover, .topnav nav a.active { color: var(--ink); border-bottom-color: var(--pulse); }
+.topnav .cta {
+  background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: var(--radius);
+  font-size: 13.5px; font-weight: 600; text-decoration: none;
+}
+
+/* ------------------------------------------------------------- layout --- */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; }
+.section { padding: 88px 0; }
+.section-tight { padding: 56px 0; }
+.section-head { max-width: 620px; margin-bottom: 40px; }
+.section-head h2 { font-size: 32px; margin-top: 10px; }
+.section-head p.lede { margin-top: 14px; color: var(--ink-soft); font-size: 16px; }
+
+hr.hairline { border: none; border-top: 1px solid var(--line); margin: 0; }
+
+/* -------------------------------------------------------------- cards --- */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* -------------------------------------------------------- vital stats --- */
+.vital {
+  padding: 22px 22px 18px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.vital .label {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+}
+.vital .value {
+  font-family: var(--font-display); font-size: 34px; font-weight: 600; color: var(--ink);
+  display: flex; align-items: baseline; gap: 6px;
+}
+.vital .value small { font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-weight: 400; }
+.vital .delta { font-family: var(--font-mono); font-size: 12px; }
+.vital .delta.up { color: var(--alert); }
+.vital .delta.down { color: var(--pulse); }
+.vital svg.spark { width: 100%; height: 28px; margin-top: 6px; }
+
+/* ------------------------------------------------------------ buttons --- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 20px; border-radius: var(--radius);
+  font-size: 14.5px; font-weight: 600; text-decoration: none;
+  border: 1px solid transparent; cursor: pointer;
+  font-family: var(--font-body);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-primary { background: var(--ink); color: var(--bg); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -6px rgba(22,36,31,0.4); }
+.btn-ghost { background: transparent; border-color: var(--line-2); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--ink); }
+
+/* --------------------------------------------------------------- pill --- */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em;
+  padding: 3px 9px; border-radius: 20px; text-transform: uppercase;
+}
+.pill-ok { background: var(--pulse-soft); color: var(--pulse); }
+.pill-watch { background: var(--amber-soft); color: var(--amber); }
+.pill-risk { background: var(--alert-soft); color: var(--alert); }
+
+/* ------------------------------------------------------------- footer --- */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 40px 0 60px;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer .wrap { display: flex; justify-content: space-between; align-items: center; }
+
+/* --------------------------------------------------------- scrollbars --- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-warm); }
+::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 10px; }
+
+@media (max-width: 900px) {
+  .wrap { padding: 0 20px; }
+  .topnav { padding: 14px 20px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .section { padding: 56px 0; }
+}

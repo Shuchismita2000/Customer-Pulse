@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Pulse — Early Behavior Shift Intelligence</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+<div class="topnav">
+  <a href="index.html" class="brand">
+    <svg class="brand-mark" viewBox="0 0 22 14" fill="none"><path d="M0 7H5L7 1L10 13L13 4L15 7H22" stroke="#2F6F5E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Customer&nbsp;Pulse
+  </a>
+  <nav>
+    <a href="index.html" class="active">Overview</a>
+    <a href="eda.html">EDA Dashboard</a>
+    <a href="console.html">Ops Console</a>
+    <a href="console.html" class="cta">Open Console →</a>
+  </nav>
+</div>
+
+<!-- ============================================================ HERO === -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Early Behavior Shift &amp; Retention Intelligence</div>
+      <h1>Revenue looks fine.<br>The pulse says otherwise.</h1>
+      <p class="hero-lede">
+        A quarterly dip rarely starts with a headline event. It starts eight weeks
+        earlier — a little less frequently, baskets a little smaller, a few more
+        promo codes, a few fewer app opens. Customer Pulse reads that rhythm across
+        10,000 customers in a Nestlé-scale FMCG ecosystem, and flags the irregular
+        beat while there's still time to act.
+      </p>
+      <div class="hero-actions">
+        <a href="console.html" class="btn btn-primary">Ask the console →</a>
+        <a href="eda.html" class="btn btn-ghost">Explore the data</a>
+      </div>
+    </div>
+    <div class="hero-monitor card">
+      <div class="monitor-head">
+        <span class="mono monitor-label">AGGREGATE COHORT — LIVE READ</span>
+        <span class="pill pill-ok" id="hero-pill">STABLE</span>
+      </div>
+      <svg id="ekg" viewBox="0 0 640 160" class="ekg-svg" preserveAspectRatio="none"></svg>
+      <div class="monitor-foot">
+        <div><span class="mono monitor-num" id="stat-customers">—</span><span class="monitor-cap">customers monitored</span></div>
+        <div><span class="mono monitor-num" id="stat-atrisk">—</span><span class="monitor-cap">flagged this week</span></div>
+        <div><span class="mono monitor-num" id="stat-auc">—</span><span class="monitor-cap">model AUC</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========================================================= STORY === -->
+<section class="section story">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Business Problem</div>
+      <h2>Customers don't churn overnight. They drift.</h2>
+      <p class="lede">Large FMCG portfolios — thousands of SKUs, dozens of channels,
+        millions of touchpoints — make it easy for a slow behavioral drift to hide
+        inside a healthy-looking aggregate. By the time a churn model fires, the
+        damage already happened.</p>
+    </div>
+
+    <div class="story-flow">
+      <div class="story-step">
+        <span class="story-tag mono">WEEK 0</span>
+        <p>Purchase frequency starts a quiet decline. Basket size edges down.
+          Nothing crosses a threshold yet.</p>
+      </div>
+      <div class="story-connector"></div>
+      <div class="story-step">
+        <span class="story-tag mono">WEEK 4</span>
+        <p>Promo dependency rises, app sessions shorten, a support ticket goes
+          unresolved a little longer than usual.</p>
+      </div>
+      <div class="story-connector"></div>
+      <div class="story-step">
+        <span class="story-tag mono">WEEK 8</span>
+        <p>Order rate has fallen 30–70%. Traditional churn labels still read
+          "active." Leadership sees stable revenue.</p>
+      </div>
+      <div class="story-connector"></div>
+      <div class="story-step story-step-alert">
+        <span class="story-tag mono">WEEK 12+</span>
+        <p>Inactivity threshold crossed. The churn model finally flags it —
+          months after the behavior actually changed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- ==================================================== VITALS GRID === -->
+<section class="section-tight">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Current Vitals</div>
+      <h2>The cohort, read like a chart</h2>
+    </div>
+    <div class="grid grid-4" id="vitals-grid"></div>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- ================================================== HOW IT WORKS === -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How Customer Pulse Works</div>
+      <h2>From raw ecosystem to root cause</h2>
+      <p class="lede">Four stages turn 3 years of orders, sessions, support tickets,
+        and campaign touches into a weekly, explainable risk score per customer.</p>
+    </div>
+    <div class="grid grid-2 how-grid">
+      <div class="card how-card">
+        <span class="mono how-num">01</span>
+        <h3>Weekly behavioral panel</h3>
+        <p>Every customer × every active week becomes one row: orders, spend,
+          basket size, sessions, promo usage, support quality, campaign exposure —
+          plus macro CPI &amp; seasonality controls.</p>
+      </div>
+      <div class="card how-card">
+        <span class="mono how-num">02</span>
+        <h3>Self-referential drift ratios</h3>
+        <p>Recent 4-week behavior is compared to each customer's own trailing
+          baseline — not a global average — so a naturally low-frequency buyer
+          isn't flagged for being naturally low-frequency.</p>
+      </div>
+      <div class="card how-card">
+        <span class="mono how-num">03</span>
+        <h3>6-week-forward risk model</h3>
+        <p>An XGBoost classifier trained with expanding-window time-series CV
+          predicts the odds a customer goes fully inactive over the <em>next</em>
+          six weeks — re-scored every week, not just at signup or cancellation.</p>
+      </div>
+      <div class="card how-card">
+        <span class="mono how-num">04</span>
+        <h3>SHAP root-cause attribution</h3>
+        <p>Every risk score decomposes into the specific drivers behind it —
+          order decline, engagement drop, promo dependency, service friction —
+          surfaced in the console in plain language.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- ======================================================= CTA BAND === -->
+<section class="section cta-band">
+  <div class="wrap cta-band-inner">
+    <div>
+      <div class="eyebrow">Two ways in</div>
+      <h2>Look at the whole cohort, or ask about one customer</h2>
+    </div>
+    <div class="cta-band-actions">
+      <a href="eda.html" class="btn btn-primary">Open EDA Dashboard →</a>
+      <a href="console.html" class="btn btn-ghost">Open Ops Console →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Customer Pulse — synthetic FMCG ecosystem simulation, built for demonstration.</span>
+    <span class="mono">10,000 customers · 3-year horizon · 156 weeks</span>
+  </div>
+</footer>
+
+<script src="js/ekg.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

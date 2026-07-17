@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ops Console — Customer Pulse</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/console.css">
+</head>
+<body class="console-body">
+
+<div class="topnav">
+  <a href="index.html" class="brand">
+    <svg class="brand-mark" viewBox="0 0 22 14" fill="none"><path d="M0 7H5L7 1L10 13L13 4L15 7H22" stroke="#2F6F5E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Customer&nbsp;Pulse
+  </a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="eda.html">EDA Dashboard</a>
+    <a href="console.html" class="active">Ops Console</a>
+  </nav>
+</div>
+
+<div class="console-shell">
+  <aside class="console-side">
+    <div class="side-block">
+      <div class="mono side-label">MODEL STATUS</div>
+      <div class="model-status" id="model-status">
+        <span class="dot" id="model-dot"></span>
+        <span id="model-status-text">Loading in-browser model…</span>
+      </div>
+      <div class="mono model-note">Runs fully client-side (Transformers.js). No API key, no server round-trip — first load downloads the model to your browser cache.</div>
+    </div>
+    <hr class="hairline">
+    <div class="side-block">
+      <div class="mono side-label">HIGHEST-RISK ROSTER</div>
+      <div id="roster-mini"></div>
+    </div>
+    <hr class="hairline">
+    <div class="side-block">
+      <div class="mono side-label">TRY ASKING</div>
+      <div class="suggestion-list" id="suggestions"></div>
+    </div>
+  </aside>
+
+  <main class="console-main">
+    <div class="console-log" id="chat-log">
+      <div class="msg msg-system">
+        <div class="msg-avatar sys">CP</div>
+        <div class="msg-bubble">
+          <p>Ops Console online. Ask about a specific customer (e.g. <span class="mono">"why is CUST004821 at risk?"</span>), a segment, a state, or the model itself. Answers are grounded in the exported risk scores and SHAP explanations — nothing is invented.</p>
+        </div>
+      </div>
+    </div>
+    <form class="console-input" id="chat-form">
+      <input type="text" id="chat-input" placeholder="Ask about a customer, segment, state, or the model…" autocomplete="off">
+      <button type="submit" class="btn btn-primary">Ask</button>
+    </form>
+  </main>
+</div>
+
+<script type="module" src="js/console.js"></script>
+</body>
+</html>

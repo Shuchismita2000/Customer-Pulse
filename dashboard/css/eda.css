@@ -1,0 +1,48 @@
+.eda-hero {
+  padding: 48px 0 36px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.eda-hero h1 { font-size: 38px; margin: 14px 0 12px; letter-spacing: -0.01em; }
+.eda-hero .lede { color: var(--ink-soft); max-width: 68ch; font-size: 15.5px; }
+
+.filter-row { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+.filter-label { font-size: 10.5px; letter-spacing: 0.1em; color: var(--muted); }
+.seg-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.seg-pill {
+  font-family: var(--font-mono); font-size: 12px;
+  border: 1px solid var(--line-2); background: var(--panel);
+  padding: 6px 13px; border-radius: 20px; cursor: pointer; color: var(--ink-soft);
+}
+.seg-pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.seg-pill:hover:not(.active) { border-color: var(--pulse); color: var(--ink); }
+
+.eda-section { background: var(--bg); }
+.eda-section.alt { background: var(--bg-warm); }
+
+.sec-head {
+  display: flex; gap: 18px; align-items: flex-start;
+  margin-bottom: 26px; max-width: 720px;
+}
+.sec-num { color: var(--pulse); font-size: 13px; padding-top: 4px; }
+.sec-head h2 { font-size: 24px; }
+.sec-head p { color: var(--ink-soft); font-size: 14.5px; margin-top: 6px; }
+.sec-head a { color: var(--pulse); text-decoration: underline; }
+
+.chart-card { padding: 20px; height: 320px; position: relative; }
+.chart-tall { height: 420px; }
+
+.table-card { padding: 0; overflow-x: auto; }
+#roster-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+#roster-table th {
+  text-align: left; font-family: var(--font-mono); font-size: 10.5px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  padding: 14px 18px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+#roster-table td { padding: 12px 18px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+#roster-table td.mono-cell { font-family: var(--font-mono); }
+#roster-table tbody tr:hover { background: var(--panel-2); }
+
+@media (max-width: 900px) {
+  .chart-card { height: 280px; }
+}

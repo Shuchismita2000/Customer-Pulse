@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDA Dashboard — Customer Pulse</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/eda.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="topnav">
+  <a href="index.html" class="brand">
+    <svg class="brand-mark" viewBox="0 0 22 14" fill="none"><path d="M0 7H5L7 1L10 13L13 4L15 7H22" stroke="#2F6F5E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Customer&nbsp;Pulse
+  </a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="eda.html" class="active">EDA Dashboard</a>
+    <a href="console.html">Ops Console</a>
+    <a href="console.html" class="cta">Open Console →</a>
+  </nav>
+</div>
+
+<header class="eda-hero">
+  <div class="wrap">
+    <div class="eyebrow">Six-Section Diagnostic Dashboard</div>
+    <h1>The ecosystem, section by section</h1>
+    <p class="lede">Every chart below is generated directly from the same weekly panel
+      that feeds the risk model — filter by segment to see how drift, revenue, and
+      engagement move together for a specific customer group.</p>
+    <div class="filter-row">
+      <label class="mono filter-label">SEGMENT</label>
+      <div class="seg-pills" id="segment-filter">
+        <button class="seg-pill active" data-seg="All">All</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 1. Weekly performance -->
+<section class="section-tight eda-section" id="sec-performance">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono sec-num">01</span>
+      <div>
+        <h2>Weekly performance</h2>
+        <p>Orders and revenue over the full 3-year horizon.</p>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card chart-card"><canvas id="chart-orders"></canvas></div>
+      <div class="card chart-card"><canvas id="chart-revenue"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Drift & risk -->
+<section class="section-tight eda-section alt" id="sec-drift">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono sec-num">02</span>
+      <div>
+        <h2>Behavioral drift signal</h2>
+        <p>The composite Drift Score (0–100) — the early-warning line beneath the revenue chart above.</p>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card chart-card"><canvas id="chart-drift"></canvas></div>
+      <div class="card chart-card"><canvas id="chart-driftseg"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Category & channel -->
+<section class="section-tight eda-section" id="sec-mix">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono sec-num">03</span>
+      <div>
+        <h2>Category &amp; channel mix</h2>
+        <p>Where revenue concentrates, and how the channel split has shifted over time.</p>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card chart-card"><canvas id="chart-category"></canvas></div>
+      <div class="card chart-card"><canvas id="chart-channel"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Geography -->
+<section class="section-tight eda-section alt" id="sec-geo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono sec-num">04</span>
+      <div>
+        <h2>Geographic risk concentration</h2>
+        <p>Average predicted risk score by state, top 12 by risk.</p>
+      </div>
+    </div>
+    <div class="card chart-card chart-tall"><canvas id="chart-state"></canvas></div>
+  </div>
+</section>
+
+<!-- 5. Service & marketing -->
+<section class="section-tight eda-section" id="sec-service">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono sec-num">05</span>
+      <div>
+        <h2>Service quality &amp; marketing response</h2>
+        <p>Support ticket load by issue type, and campaign outcomes by channel.</p>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card chart-card"><canvas id="chart-support"></canvas></div>
+      <div class="card chart-card"><canvas id="chart-campaign"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Model -->
+<section class="section-tight eda-section alt" id="sec-model">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono sec-num">06</span>
+      <div>
+        <h2>Risk model diagnostics</h2>
+        <p>Cross-validation stability and the behavioral drivers the model relies on most.</p>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card chart-card"><canvas id="chart-cv"></canvas></div>
+      <div class="card chart-card"><canvas id="chart-importance"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- Roster -->
+<section class="section eda-section" id="sec-roster">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono sec-num">→</span>
+      <div>
+        <h2>Highest-risk customers right now</h2>
+        <p>Top of the roster by predicted 6-week inactivity risk. Ask the <a href="console.html">Ops Console</a> for the root cause behind any of these.</p>
+      </div>
+    </div>
+    <div class="card table-card">
+      <table id="roster-table">
+        <thead>
+          <tr><th>Customer</th><th>Segment</th><th>State</th><th>Risk</th><th>Drift Score</th><th>Weeks Since Order</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Customer Pulse — EDA Dashboard</span>
+    <span class="mono">Data refreshed from scripts/04_export_dashboard_data.py</span>
+  </div>
+</footer>
+
+<script src="js/eda.js"></script>
+</body>
+</html>
