@@ -6,27 +6,128 @@ from the raw FMCG ecosystem tables.
 import pandas as pd
 import numpy as np
 from pathlib import Path
+import kagglehub
+from kagglehub import KaggleDatasetAdapter
 
 RAW = Path("./data/raw")
 OUT = Path("./data/processed")
 OUT.mkdir(parents=True, exist_ok=True)
 
 print("Loading raw tables...")
-customer = pd.read_csv(RAW / "CUSTOMER.csv", parse_dates=["signup_date"])
-order = pd.read_csv(RAW / "ORDER.csv")
-order["order_date"] = pd.to_datetime(order["order_date"], format="%d-%m-%Y")
-order_item = pd.read_csv(RAW / "ORDER_ITEM.csv")
-product = pd.read_csv(RAW / "PRODUCT.csv")
-category = pd.read_csv(RAW / "CATEGORY.csv")
-store = pd.read_csv(RAW / "STORE.csv")
-channel = pd.read_csv(RAW / "CHANNEL.csv")
-promotion = pd.read_csv(RAW / "PROMOTION.csv")
-price_change = pd.read_csv(RAW / "PRICE_CHANGE.csv")
-session = pd.read_csv(RAW / "SESSION.csv", parse_dates=["session_start"])
-support = pd.read_csv(RAW / "SUPPORT_TICKET.csv", parse_dates=["created_date"])
-campaign = pd.read_csv(RAW / "CAMPAIGN_TOUCH.csv", parse_dates=["touch_date"])
-external = pd.read_csv(RAW / "EXTERNAL_FACTOR.csv", parse_dates=["factor_date"])
 
+# Load datasets
+customer = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "CUSTOMER.csv"
+)
+
+order = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "ORDER.csv"
+)
+
+order_item = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "ORDER_ITEM.csv"
+)
+
+product = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "PRODUCT.csv"
+)
+
+category = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "CATEGORY.csv"
+)
+
+store = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "STORE.csv"
+)
+
+channel = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "CHANNEL.csv"
+)
+
+promotion = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "PROMOTION.csv"
+)
+
+price_change = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "PRICE_CHANGE.csv"
+)
+
+session = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "SESSION.csv"
+)
+
+support = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "SUPPORT_TICKET.csv"
+)
+
+campaign = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "CAMPAIGN_TOUCH.csv"
+)
+
+external = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "shuchismitamallick/fmcg-customer-behavior-and-marketing-analytics-data",
+    "EXTERNAL_FACTOR.csv"
+)
+
+# -----------------------------
+# Convert date columns manually
+# -----------------------------
+
+customer["signup_date"] = pd.to_datetime(
+    customer["signup_date"],
+    errors="coerce"
+)
+
+order["order_date"] = pd.to_datetime(
+    order["order_date"],
+    format="%d-%m-%Y",   # Remove this line if dates are already YYYY-MM-DD
+    errors="coerce"
+)
+
+session["session_start"] = pd.to_datetime(
+    session["session_start"],
+    errors="coerce"
+)
+
+support["created_date"] = pd.to_datetime(
+    support["created_date"],
+    errors="coerce"
+)
+
+campaign["touch_date"] = pd.to_datetime(
+    campaign["touch_date"],
+    errors="coerce"
+)
+
+external["factor_date"] = pd.to_datetime(
+    external["factor_date"],
+    errors="coerce"
+)
 # ---------------------------------------------------------------------------
 # Global week calendar (ISO year-week keyed as a single sortable integer)
 # ---------------------------------------------------------------------------
