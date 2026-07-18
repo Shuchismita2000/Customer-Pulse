@@ -274,7 +274,14 @@ async function initModel() {
 }
 
 (async function init() {
-  await loadData();
+  if (window.CPGuard && window.CPGuard.checkProtocolOrWarn()) return;
+  try {
+    await loadData();
+  } catch (err) {
+    console.error('Customer Pulse: failed to load console data', err);
+    if (window.CPGuard) window.CPGuard.reportFetchFailure(err);
+    return;
+  }
   renderRosterMini();
   renderSuggestions();
   initModel(); // don't block the UI on model download

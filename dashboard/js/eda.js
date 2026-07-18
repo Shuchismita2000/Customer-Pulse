@@ -1,4 +1,6 @@
 (async function () {
+  if (window.CPGuard && window.CPGuard.checkProtocolOrWarn()) return;
+
   const PALETTE = {
     pulse: '#2F6F5E', pulseSoft: 'rgba(47,111,94,0.14)',
     amber: '#B8842E', amberSoft: 'rgba(184,132,46,0.16)',
@@ -11,15 +13,26 @@
   Chart.defaults.borderColor = PALETTE.line;
 
   const $ = (id) => document.getElementById(id);
-  const fetchJSON = (f) => fetch(`data/${f}`).then(r => r.json());
+  const fetchJSON = (f) => fetch(`./data/${f}`).then(r => {
+    if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`);
+    return r.json();
+  });
 
-  const [weekly, segTrend, stateSnap, catMix, chanMix, supportSummary,
-         campSummary, cvMetrics, featImportance, riskRoster, segSummary] = await Promise.all([
-    fetchJSON('weekly_trend.json'), fetchJSON('segment_trend.json'), fetchJSON('state_snapshot.json'),
-    fetchJSON('category_mix.json'), fetchJSON('channel_mix.json'), fetchJSON('support_summary.json'),
-    fetchJSON('campaign_summary.json'), fetchJSON('cv_metrics.json'), fetchJSON('feature_importance.json'),
-    fetchJSON('risk_roster.json'), fetchJSON('segment_summary.json'),
-  ]);
+  let weekly, segTrend, stateSnap, catMix, chanMix, supportSummary,
+      campSummary, cvMetrics, featImportance, riskRoster, segSummary;
+  try {
+    [weekly, segTrend, stateSnap, catMix, chanMix, supportSummary,
+     campSummary, cvMetrics, featImportance, riskRoster, segSummary] = await Promise.all([
+      fetchJSON('weekly_trend.json'), fetchJSON('segment_trend.json'), fetchJSON('state_snapshot.json'),
+      fetchJSON('category_mix.json'), fetchJSON('channel_mix.json'), fetchJSON('support_summary.json'),
+      fetchJSON('campaign_summary.json'), fetchJSON('cv_metrics.json'), fetchJSON('feature_importance.json'),
+      fetchJSON('risk_roster.json'), fetchJSON('segment_summary.json'),
+    ]);
+  } catch (err) {
+    console.error('Customer Pulse: failed to load dashboard data', err);
+    if (window.CPGuard) window.CPGuard.reportFetchFailure(err);
+    return;
+  }
 
   const segments = segSummary.map(s => s.segment);
   const filterEl = $('segment-filter');

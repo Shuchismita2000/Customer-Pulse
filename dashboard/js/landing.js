@@ -1,4 +1,6 @@
 (async function () {
+  if (window.CPGuard && window.CPGuard.checkProtocolOrWarn()) return;
+
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
   function pct(n) { return (Number(n) * 100).toFixed(1) + '%'; }
 
@@ -61,5 +63,6 @@
     `).join('');
   } catch (e) {
     console.error('Failed to load Customer Pulse data', e);
+    if (window.CPGuard) window.CPGuard.reportFetchFailure(e);
   }
 })();
