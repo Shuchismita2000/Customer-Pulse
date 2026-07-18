@@ -4,9 +4,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EDA Dashboard — Customer Pulse</title>
+<script>
+  // Inline, self-contained — runs before any other script or resource, so it
+  // can't be skipped by forgetting to include a separate file. Detects the
+  // file:// case that breaks local fetch() and shows a visible banner
+  // instead of letting the page render as empty boxes.
+  window.CPGuard = (function () {
+    var blocked = location.protocol === 'file:';
+    var bannerShown = false;
+    function banner(message, detail) {
+      if (bannerShown) return;
+      bannerShown = true;
+      var el = document.createElement('div');
+      el.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;' +
+        'background:#F2DCD5;color:#5A2419;border-bottom:1px solid #A8412E;' +
+        'font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;' +
+        'font-size:14px;line-height:1.5;padding:14px 24px;';
+      el.innerHTML = '<strong>Data didn\'t load, so charts/tables below are empty.</strong> ' + message +
+        (detail ? '<div style="margin-top:6px;font-family:Consolas,monospace;font-size:12px;opacity:0.8;">' + detail + '</div>' : '');
+      function attach() { document.body.prepend(el); }
+      if (document.body) attach(); else document.addEventListener('DOMContentLoaded', attach);
+    }
+    function checkProtocolOrWarn() {
+      if (blocked) {
+        banner(
+          'This page was opened directly from disk (file://), and browsers block local data ' +
+          'requests from file:// pages. Serve this folder over HTTP instead — e.g. run ' +
+          '<code>python -m http.server 8000</code> in the dashboard folder and open ' +
+          '<code>http://localhost:8000/' + location.pathname.split('/').pop() + '</code> — ' +
+          'not the file path shown above.'
+        );
+      }
+      return blocked;
+    }
+    function reportFetchFailure(err) {
+      banner(
+        'The dashboard could not load its data files. Confirm the <code>data/</code> folder ' +
+        'sits next to this HTML file and that you\'re viewing it via a local server (not file://).',
+        String(err && err.message ? err.message : err)
+      );
+    }
+    // Run immediately, synchronously, before Chart.js or the page script load.
+    checkProtocolOrWarn();
+    return { checkProtocolOrWarn: checkProtocolOrWarn, reportFetchFailure: reportFetchFailure };
+  })();
+</script>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/eda.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="js/vendor/chart.umd.js"></script>
 </head>
 <body>
 
@@ -166,7 +211,6 @@
   </div>
 </footer>
 
-<script src="js/guard.js"></script>
 <script src="js/eda.js"></script>
 </body>
 </html>

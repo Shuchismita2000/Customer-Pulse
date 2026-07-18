@@ -1,6 +1,12 @@
 (async function () {
   if (window.CPGuard && window.CPGuard.checkProtocolOrWarn()) return;
 
+  if (typeof Chart === 'undefined') {
+    console.error('Customer Pulse: Chart.js did not load — js/vendor/chart.umd.js is missing or failed to execute.');
+    if (window.CPGuard) window.CPGuard.reportFetchFailure('Chart.js library failed to load (js/vendor/chart.umd.js). Confirm that file exists and was deployed alongside eda.html.');
+    return;
+  }
+
   const PALETTE = {
     pulse: '#2F6F5E', pulseSoft: 'rgba(47,111,94,0.14)',
     amber: '#B8842E', amberSoft: 'rgba(184,132,46,0.16)',
@@ -13,7 +19,7 @@
   Chart.defaults.borderColor = PALETTE.line;
 
   const $ = (id) => document.getElementById(id);
-  const fetchJSON = (f) => fetch(`./data/${f}`).then(r => {
+  const fetchJSON = (f) => fetch(`data/${f}`).then(r => {
     if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`);
     return r.json();
   });
@@ -59,6 +65,7 @@
         elements: { point: { radius: 0 }, line: { tension: 0.25 } },
       }, opts),
     });
+    $(id).closest('.chart-card')?.classList.add('js-loaded');
   }
 
   function barChart(id, labels, datasets, opts = {}) {
@@ -71,6 +78,7 @@
         plugins: { legend: { display: datasets.length > 1 } },
       }, opts),
     });
+    $(id).closest('.chart-card')?.classList.add('js-loaded');
   }
 
   const weekSeqToDate = Object.fromEntries(weekly.map(w => [w.week_seq, w.week_start]));

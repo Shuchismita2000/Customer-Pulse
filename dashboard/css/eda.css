@@ -30,6 +30,12 @@
 .sec-head a { color: var(--pulse); text-decoration: underline; }
 
 .chart-card { padding: 20px; height: 320px; position: relative; }
+.chart-card:not(.js-loaded)::after {
+  content: "Waiting for chart data\2026 if this never changes, see the banner at the top of the page, or open this file via http://, not file://.";
+  position: absolute; inset: 20px; display: flex; align-items: center; justify-content: center;
+  text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  padding: 20px; line-height: 1.5;
+}
 .chart-tall { height: 420px; }
 
 .table-card { padding: 0; overflow-x: auto; }
