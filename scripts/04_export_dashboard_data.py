@@ -14,7 +14,7 @@ from kagglehub import KaggleDatasetAdapter
 
 
 EXPORTS = Path("./data/exports")
-DASH = Path("./data/dashboard/data")
+DASH = Path("./dashboard/data")
 DASH.mkdir(parents=True, exist_ok=True)
 
 cols = ["customer_id", "week_seq", "week_start", "yw", "status", "segment", "state", "city",

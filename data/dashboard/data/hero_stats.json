@@ -1,1 +1,0 @@
-{"n_customers": 10000, "n_active": 7304, "n_churned": 2696, "total_orders": 356242, "at_risk_customers": 3834, "high_drift_customers": 361, "avg_model_auc": 0.984, "weeks_modeled": 156, "horizon_start": "2023-02-26", "horizon_end": "2026-02-15"}
